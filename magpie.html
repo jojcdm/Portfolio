@@ -76,6 +76,10 @@
           onto a backlit plate, a camera on a Raspberry Pi 5 identifies and sizes each one, and a
           SCARA arm with an electromagnet picks it and drops it in the right bin.
         </p>
+        <p style="max-width:760px;margin-top:14px;">
+          <strong>My role (team project):</strong> I designed and built the computer vision, the SCARA
+          arm and lift, the chassis, and the circuitry.
+        </p>
         <div class="hairline-grid cols-4" style="margin-top:36px;">
           <div class="hairline-cell"><span class="label">Fully Automatic</span><div class="metric-val">&asymp;10 s / part</div><div class="metric-sub">See, pick and sort with no human help</div></div>
           <div class="hairline-cell"><span class="label">Vision</span><div class="metric-val">M3&ndash;M12</div><div class="metric-sub">Type + size, &plusmn;0.5 mm on M8&ndash;M12, 11 fps</div></div>
@@ -210,12 +214,12 @@
           <div class="hairline-cell">
             <span class="index-num">B</span>
             <h3 style="margin:10px 0 8px;">Magnetic Conveyor (Rev C)</h3>
-            <p class="metric-sub">A fixed magnet core inside a rotating drum, 15 + 18 N52 magnets, cleats every 30 mm on an 80 mm PU belt, 33&ndash;42&deg; incline. I modelled the magnetic force to size it: 4&ndash;12&times; part weight at floor pickup, at least 30&times; on the drum, and below 1&times; past the last magnet row so parts release at the top.</p>
+            <p class="metric-sub">A fixed magnet core inside a rotating drum, 15 + 18 N52 magnets, cleats every 30 mm on an 80 mm PU belt, 33&ndash;42&deg; incline. The magnetic force was modelled to size it: 4&ndash;12&times; part weight at floor pickup, at least 30&times; on the drum, and below 1&times; past the last magnet row so parts release at the top.</p>
           </div>
           <div class="hairline-cell">
             <span class="index-num">C</span>
             <h3 style="margin:10px 0 8px;">Camera Stand</h3>
-            <p class="metric-sub">Three versions. The first cradle hung over the plate where the rack and pinion hit it for about a third of the plate. I ran the arm's real planned paths in a collision check and moved the stand to a spot no path uses, with a 27 mm round opening for the lens.</p>
+            <p class="metric-sub">Three versions. The first cradle hung over the plate where the rack and pinion hit it for about a third of the plate. Running the arm's real planned paths in a collision check moved the stand to a spot no path uses, with a 27 mm round opening for the lens.</p>
           </div>
         </div>
         <div class="grid-2" style="align-items:start;margin-bottom:28px;">
