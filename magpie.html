@@ -70,16 +70,17 @@
           <span class="eyebrow">Robotics &middot; Team Project &middot; Fall 2026</span>
         </div>
         <h1>Project Magpie</h1>
-        <p class="lead" style="max-width:740px;margin-top:18px;">
-          MagPick MP-340: a 340 mm round robot that sweeps loose steel fasteners off the floor with
-          magnets, lifts them on a cleated belt onto a backlit pick plate, and sorts screws, nuts and
-          washers into bins with a camera-guided SCARA arm running on a Raspberry Pi 5.
+        <p class="lead" style="max-width:760px;margin-top:18px;">
+          MagPick MP-340: a 340 mm round mobile robot that collects loose steel screws, bolts, nuts
+          and washers from the floor and sorts them into bins on its own. A magnetic belt lifts parts
+          onto a backlit plate, a camera on a Raspberry Pi 5 identifies and sizes each one, and a
+          SCARA arm with an electromagnet picks it and drops it in the right bin.
         </p>
         <div class="hairline-grid cols-4" style="margin-top:36px;">
-          <div class="hairline-cell"><span class="label">Footprint</span><div class="metric-val">&Oslash;340 mm</div><div class="metric-sub">Round body, deck 98 mm high</div></div>
-          <div class="hairline-cell"><span class="label">Arm Reach</span><div class="metric-val">57&ndash;223 mm</div><div class="metric-sub">2-link SCARA, L1 120 / L2 105 mm</div></div>
-          <div class="hairline-cell"><span class="label">Magnetic Pickup</span><div class="metric-val">4&ndash;12&times;</div><div class="metric-sub">Pull vs. part weight at the floor (model)</div></div>
-          <div class="hairline-cell"><span class="label">Parts Budget</span><div class="metric-val">&asymp; $680</div><div class="metric-sub">46-line BOM, before shipping</div></div>
+          <div class="hairline-cell"><span class="label">Fully Automatic</span><div class="metric-val">&asymp;10 s / part</div><div class="metric-sub">See, pick and sort with no human help</div></div>
+          <div class="hairline-cell"><span class="label">Vision</span><div class="metric-val">M3&ndash;M12</div><div class="metric-sub">Type + size, &plusmn;0.5 mm on M8&ndash;M12, 11 fps</div></div>
+          <div class="hairline-cell"><span class="label">Camera-to-Arm</span><div class="metric-val">&asymp;3.8 mm</div><div class="metric-sub">Average error after calibration</div></div>
+          <div class="hairline-cell"><span class="label">Planned BOM</span><div class="metric-val">&asymp;$677</div><div class="metric-sub">46 lines, before shipping and tax</div></div>
         </div>
       </div>
     </section>
@@ -87,174 +88,301 @@
     <section class="section">
       <div class="container">
 
+        <figure class="figure-card" style="margin-bottom:28px;">
+          <div class="figure-frame">
+            <img src="images/magpie/hero_cad.jpg" alt="Full MP-340 robot CAD assembly with the SCARA arm over the pick plate" style="max-height:620px;">
+          </div>
+          <figcaption class="caption"><strong>Figure 1:</strong> Full robot in CAD: front wedges and conveyor (blue/grey), back chassis rev 5 (orange/yellow), SCARA arm over the pick plate, and the camera stand (green).</figcaption>
+        </figure>
+
         <div class="grid-2" style="align-items:start;margin-bottom:48px;">
           <figure class="figure-card">
-            <div class="figure-frame">
-              <img src="images/magpie/fig01_assembly_views.jpg" alt="Four CAD views of the MP-340 robot assembly: from right, rear left, top, and left side with clashes shown in red">
+            <div class="figure-frame flush">
+              <img src="images/magpie/build_arm_v2.jpg" alt="Printed orange back chassis with SCARA arm v2, rack-and-pinion lift and camera stand on the bench" style="max-height:none;" loading="lazy">
             </div>
-            <figcaption class="caption"><strong>Figure 1:</strong> Full robot assembly in CAD from four sides. A script builds the whole robot and paints any clash between parts red.</figcaption>
+            <figcaption class="caption"><strong>Figure 2:</strong> Arm v2 with the rack-and-pinion lift on the new back chassis, camera on its stand, during bench wiring.</figcaption>
           </figure>
           <figure class="figure-card">
             <div class="figure-frame flush">
-              <img src="images/magpie/fig02_build_photo.jpg" alt="Printed orange chassis on the bench with the electronics and camera parts being fitted">
+              <img src="images/magpie/prototype_rev_b.jpg" alt="Early orange printed chassis prototype with arm column and lift" style="max-height:none;" loading="lazy">
             </div>
-            <figcaption class="caption"><strong>Figure 2:</strong> Printed PETG chassis on the bench during fit-up.</figcaption>
+            <figcaption class="caption"><strong>Figure 3:</strong> Where it started: the first printed chassis quadrants, arm column and lift, with built-in sort bins.</figcaption>
           </figure>
         </div>
 
         <div class="section-header-stack">
-          <span class="eyebrow">01 / Problem &amp; Goal</span>
+          <span class="eyebrow">Demo Videos</span>
+          <h2>Sorting on its own</h2>
+        </div>
+        <div class="grid-2" style="align-items:start;margin-bottom:56px;">
+          <figure class="figure-card" style="max-width:380px;width:100%;margin:0 auto;">
+            <div class="figure-frame flush" style="aspect-ratio:9/16;">
+              <iframe src="https://www.youtube-nocookie.com/embed/BWwXDFQB53Q?rel=0&amp;playsinline=1" title="MP-340 final demonstration" style="width:100%;height:100%;border:0;display:block;" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            </div>
+            <figcaption class="caption"><strong>Final demonstration.</strong> <a href="https://youtube.com/shorts/BWwXDFQB53Q" target="_blank" rel="noopener">Watch on YouTube</a>.</figcaption>
+          </figure>
+          <figure class="figure-card" style="max-width:380px;width:100%;margin:0 auto;">
+            <div class="figure-frame flush" style="aspect-ratio:9/16;">
+              <iframe src="https://www.youtube-nocookie.com/embed/6e6dx4nXNPg?rel=0&amp;playsinline=1" title="MP-340 prototype demonstration" style="width:100%;height:100%;border:0;display:block;" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            </div>
+            <figcaption class="caption"><strong>Prototype demonstration.</strong> <a href="https://youtube.com/shorts/6e6dx4nXNPg" target="_blank" rel="noopener">Watch on YouTube</a>.</figcaption>
+          </figure>
+        </div>
+
+        <div class="section-header-stack">
+          <span class="eyebrow">01 / Problem &amp; Goals</span>
           <h2>Clean up and sort loose hardware automatically</h2>
         </div>
-        <div class="grid-2" style="margin-bottom:40px;">
+        <div class="grid-2" style="margin-bottom:24px;">
           <p>
-            Dropped screws, nuts and washers end up scattered across workshop floors and mixed
-            together in bins. Picking them up and sorting them by hand is slow. The goal was a
-            small mobile robot that collects steel fasteners on its own and drops each one into
-            the right bin.
+            Loose fasteners end up on workshop floors all the time. Picking them up by hand is slow,
+            and sorting a mixed pile back into screws, bolts, nuts and washers is slower still. The
+            goal was a compact robot that does both, with nobody loading or guiding it.
           </p>
           <p>
-            The robot splits the job into three stages: a magnetic belt collects parts from the
-            floor, a backlit plate spreads them out so a camera sees each one as a clear dark
-            shape, and a SCARA arm with an electromagnet gripper picks each part and drops it
-            into its bin.
+            Constraints: a 1 GB Raspberry Pi 5 for all vision and planning, every part printable on a
+            220 &times; 220 mm bed, low-cost parts (BOM under about $700), and steel parts only, since
+            stainless barely responds to a magnet.
           </p>
         </div>
+        <ul class="clean-list" style="margin-bottom:48px;">
+          <li>Pick up steel fasteners from the floor without a human loading them.</li>
+          <li>Tell bolts, screws, nuts and washers apart and read the thread size from a camera image.</li>
+          <li>Pick each part with an arm and drop it into the right bin with no human help.</li>
+          <li>Fit everything on a mobile base about 340 mm across.</li>
+          <li>Start working automatically at power-on, with simple ways to stop it safely.</li>
+        </ul>
 
         <div class="section-header-stack">
-          <span class="eyebrow">02 / System</span>
-          <h2>From floor to bin</h2>
+          <span class="eyebrow">02 / How It Works</span>
+          <h2>Collect, see, pick, sort</h2>
         </div>
-        <div class="svg-panel" style="margin-bottom:44px;">
-          <svg viewBox="0 0 920 170" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flow: magnetic belt conveyor to backlit pick plate to camera vision to SCARA arm with electromagnet to sorting bins">
-            <defs>
-              <marker id="arrm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor"/>
-              </marker>
-            </defs>
-            <g color="var(--text)" font-family="IBM Plex Sans, sans-serif">
-              <rect x="10" y="40" width="160" height="72" stroke="currentColor" stroke-width="1.25" fill="var(--bg)"/>
-              <text x="90" y="71" text-anchor="middle" fill="currentColor" font-size="13" font-weight="500">Magnetic Belt</text>
-              <text x="90" y="90" text-anchor="middle" fill="var(--muted)" font-size="11" font-family="IBM Plex Sans Condensed, sans-serif" letter-spacing="1">33 N52 MAGNETS · 33°</text>
-              <rect x="195" y="40" width="160" height="72" stroke="currentColor" stroke-width="1.25" fill="var(--bg)"/>
-              <text x="275" y="71" text-anchor="middle" fill="currentColor" font-size="13" font-weight="500">Backlit Pick Plate</text>
-              <text x="275" y="90" text-anchor="middle" fill="var(--muted)" font-size="11" font-family="IBM Plex Sans Condensed, sans-serif" letter-spacing="1">LED + VIBRATION</text>
-              <rect x="380" y="40" width="160" height="72" stroke="currentColor" stroke-width="1.75" fill="var(--bg)"/>
-              <text x="460" y="71" text-anchor="middle" fill="currentColor" font-size="13" font-weight="500">Camera Vision</text>
-              <text x="460" y="90" text-anchor="middle" fill="var(--muted)" font-size="11" font-family="IBM Plex Sans Condensed, sans-serif" letter-spacing="1">TYPE + SIZE · PI 5</text>
-              <rect x="565" y="40" width="160" height="72" stroke="currentColor" stroke-width="1.75" fill="var(--bg)"/>
-              <text x="645" y="71" text-anchor="middle" fill="currentColor" font-size="13" font-weight="500">SCARA Arm</text>
-              <text x="645" y="90" text-anchor="middle" fill="var(--muted)" font-size="11" font-family="IBM Plex Sans Condensed, sans-serif" letter-spacing="1">IK · KEEP-OUTS · MAGNET</text>
-              <rect x="750" y="40" width="160" height="72" stroke="currentColor" stroke-width="1.25" fill="var(--bg)"/>
-              <text x="830" y="71" text-anchor="middle" fill="currentColor" font-size="13" font-weight="500">Sorting Bins</text>
-              <text x="830" y="90" text-anchor="middle" fill="var(--muted)" font-size="11" font-family="IBM Plex Sans Condensed, sans-serif" letter-spacing="1">SCREW · NUT · WASHER</text>
-              <line x1="170" y1="76" x2="193" y2="76" stroke="currentColor" stroke-width="1.3" marker-end="url(#arrm)"/>
-              <line x1="355" y1="76" x2="378" y2="76" stroke="currentColor" stroke-width="1.3" marker-end="url(#arrm)"/>
-              <line x1="540" y1="76" x2="563" y2="76" stroke="currentColor" stroke-width="1.3" marker-end="url(#arrm)"/>
-              <line x1="725" y1="76" x2="748" y2="76" stroke="currentColor" stroke-width="1.3" marker-end="url(#arrm)"/>
-              <text x="460" y="150" text-anchor="middle" fill="var(--muted)" font-size="11" font-family="IBM Plex Sans Condensed, sans-serif" letter-spacing="1.4">PIXEL → ARM MM CALIBRATION · TCP LINK BETWEEN VISION APP AND ARM API</text>
-            </g>
-          </svg>
+        <div class="hairline-grid cols-4" style="margin-bottom:28px;">
+          <div class="hairline-cell"><span class="index-num">01</span><h3 style="margin:10px 0 8px;">Collect</h3><p class="metric-sub">A cleated belt conveyor with N52 magnets in its drum lifts steel parts off the floor and drops them onto the pick plate.</p></div>
+          <div class="hairline-cell"><span class="index-num">02</span><h3 style="margin:10px 0 8px;">See</h3><p class="metric-sub">A USB webcam looks down at a backlit opal acrylic plate. Vision on the Pi 5 finds each dark silhouette, classifies it and measures its size.</p></div>
+          <div class="hairline-cell"><span class="index-num">03</span><h3 style="margin:10px 0 8px;">Pick</h3><p class="metric-sub">The SCARA arm moves over the part, a rack-and-pinion lift lowers a 12 V electromagnet, and the magnet grabs it.</p></div>
+          <div class="hairline-cell"><span class="index-num">04</span><h3 style="margin:10px 0 8px;">Sort</h3><p class="metric-sub">The arm swings clockwise round the conveyor and drops the part into the washer, bolt or other bin.</p></div>
         </div>
+        <figure class="figure-card" style="margin-bottom:48px;">
+          <div class="figure-frame">
+            <img src="images/magpie/system_overview.jpg" alt="MP-340 system overview block diagram: batteries, buck converter, Raspberry Pi 5, servos, lift, electromagnet, XIAO ESP32-C3 and conveyor" loading="lazy">
+          </div>
+          <figcaption class="caption"><strong>Figure 4:</strong> System overview: power, the Pi 5, sensors and actuators. A XIAO ESP32-C3 handles obstacle avoidance; the Pi holds a stop line so the robot stays still while the arm works.</figcaption>
+        </figure>
 
         <div class="section-header-stack">
-          <span class="eyebrow">03 / Subsystems</span>
-          <h2>What I designed</h2>
+          <span class="eyebrow">03 / Design Iterations</span>
+          <h2>Five chassis revisions in about two weeks</h2>
         </div>
-        <div class="hairline-grid cols-3" style="margin-bottom:40px;">
+        <p style="max-width:760px;">
+          The project moved in short design, build and test loops. Every revision was checked for fit and
+          collisions in CAD before printing, and small fit-test prints (a 15-minute arm test piece, a
+          five-size dowel plate) tuned fits without reprinting the big parts.
+        </p>
+        <div class="table-wrap" style="margin:20px 0 28px;">
+          <table class="spec-table">
+            <thead><tr><th>Revision</th><th>Date</th><th>What changed and why</th></tr></thead>
+            <tbody>
+              <tr><td>Rev B/C body</td><td>Sep&ndash;Oct</td><td>Round tub, cover, bumper and bins split into printable quadrants. First prototype.</td></tr>
+              <tr><td>Wedges + electronics bay</td><td>29&ndash;30 Oct</td><td>Front rebuilt as two wedges either side of a 110 mm conveyor channel. Bins moved to the left wedge because the arm (57&ndash;223 mm reach) could not get to bins 239&ndash;291 mm away on the right.</td></tr>
+              <tr><td>Back chassis rev 2</td><td>2 Nov</td><td>Rear tub and cover merged into one shell in two halves; pick plate sunk nearly flush with the deck.</td></tr>
+              <tr><td>Rev 3</td><td>4 Nov</td><td>Fixed nine problems from rev 2: screws bottoming in blind holes, no cable path under the arm, camera stand in the arm's path, a tab on top of a cliff sensor. Through-holes with captive nuts and locating keys.</td></tr>
+              <tr><td>Rev 4</td><td>9 Nov</td><td>Third-wheel pocket, buck converter posts, swinging camera stand mounts, printed alignment dowels, and a 13-page illustrated assembly manual.</td></tr>
+              <tr><td>Rev 5</td><td>15 Nov</td><td>Shallower 22 mm pick-plate box so two batteries snap in underneath on sprung hooks, a round caster well, and 8 mm dowels in diamond holes that print without sagging.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="grid-2" style="align-items:start;margin-bottom:36px;">
+          <figure class="figure-card">
+            <div class="figure-frame">
+              <img src="images/magpie/chassis_rev5.jpg" alt="Back chassis rev 5 overview renders" loading="lazy">
+            </div>
+            <figcaption class="caption"><strong>Figure 5:</strong> Back chassis rev 5: batteries in the bay, third wheel at the rear.</figcaption>
+          </figure>
+          <figure class="figure-card">
+            <div class="figure-frame">
+              <img src="images/magpie/chassis_rev5_battery.jpg" alt="Rev 5 cut-away showing batteries clipped under the pick plate" loading="lazy">
+            </div>
+            <figcaption class="caption"><strong>Figure 6:</strong> Rev 5 cut-away: two batteries snap in under the pick plate on sprung hooks.</figcaption>
+          </figure>
+        </div>
+
+        <div class="hairline-grid cols-3" style="margin-bottom:28px;">
           <div class="hairline-cell">
             <span class="index-num">A</span>
-            <h3 style="margin:10px 0 8px;">SCARA Picker Arm (v2)</h3>
-            <p class="metric-sub">Two Feetech STS3215 bus servos (shoulder and elbow), each joint carried by a 6805 bearing so the servo sees no bending load. A micro servo drives a rack-and-pinion lift with about 39 mm of stroke, and a 12 V holding electromagnet is the gripper. v2 fixed v1's elbow walls, which the bearing bore had cut to under 1 mm, and added open servo pockets, cable windows and built-in horn-screw pilot holes.</p>
+            <h3 style="margin:10px 0 8px;">SCARA Arm &amp; Lift</h3>
+            <p class="metric-sub">Two Feetech STS3215 servos (12 V, 30 kg&middot;cm, 12-bit encoders), 120 + 105 mm links, a 6805 bearing at each joint so the servo carries no bending load. Arm v2 fixed v1's elbow walls (cut below 1 mm by the bearing bore) and added cable ports. Lift v3 swapped a 25 mm pinion (39 mm travel) for a 76-tooth pinion and 219 mm rack: <strong>119 mm stroke</strong>. A spring-float magnet puck (8 mm float) stopped tall parts stalling the lift.</p>
           </div>
           <div class="hairline-cell">
             <span class="index-num">B</span>
-            <h3 style="margin:10px 0 8px;">Magnetic Belt Conveyor (Rev C)</h3>
-            <p class="metric-sub">An 80 mm cleated belt on a 33&deg; incline. A fixed core of 15 N52 magnets inside a turning drum pulls parts off the floor; 18 more under the belt hold them while the cleats lift. The magnets stop 30 mm before the head pulley, so parts let go and slide down a ramp onto the pick plate. A field model sized the layout: 4&ndash;12&times; part weight at the floor, at least 30&times; around the drum.</p>
+            <h3 style="margin:10px 0 8px;">Magnetic Conveyor (Rev C)</h3>
+            <p class="metric-sub">A fixed magnet core inside a rotating drum, 15 + 18 N52 magnets, cleats every 30 mm on an 80 mm PU belt, 33&ndash;42&deg; incline. I modelled the magnetic force to size it: 4&ndash;12&times; part weight at floor pickup, at least 30&times; on the drum, and below 1&times; past the last magnet row so parts release at the top.</p>
           </div>
           <div class="hairline-cell">
             <span class="index-num">C</span>
-            <h3 style="margin:10px 0 8px;">Electronics Tray &amp; Wedge Bay (v4)</h3>
-            <p class="metric-sub">A drawer that slides into a bay in the left body wedge with 1.0 mm clearance all round, holding the Pi 5, the 5 V buck converter, the servo bus adapter and a perfboard on heat-set insert posts. Four revisions, each driven by a measured board or a fit problem on the printed part.</p>
+            <h3 style="margin:10px 0 8px;">Camera Stand</h3>
+            <p class="metric-sub">Three versions. The first cradle hung over the plate where the rack and pinion hit it for about a third of the plate. I ran the arm's real planned paths in a collision check and moved the stand to a spot no path uses, with a 27 mm round opening for the lens.</p>
           </div>
         </div>
+        <div class="grid-2" style="align-items:start;margin-bottom:28px;">
+          <figure class="figure-card">
+            <div class="figure-frame">
+              <img src="images/magpie/lift_v3.jpg" alt="Lift v3 at the top and bottom of its stroke" loading="lazy">
+            </div>
+            <figcaption class="caption"><strong>Figure 7:</strong> Lift v3 at the bottom and top of its 119 mm stroke.</figcaption>
+          </figure>
+          <figure class="figure-card">
+            <div class="figure-frame">
+              <img src="images/magpie/camera_stand_v3.jpg" alt="Camera stand v3 assembly steps" loading="lazy">
+            </div>
+            <figcaption class="caption"><strong>Figure 8:</strong> Camera stand v3 assembly steps.</figcaption>
+          </figure>
+        </div>
+        <p style="max-width:760px;margin-bottom:48px;">
+          <strong>Verification:</strong> each revision had a check for overlaps between every part
+          (chassis, wedges, arm, conveyor, camera stand, wheels, batteries). A collision sweep ran the
+          arm's real planned paths, <strong>11,592 poses</strong>, against the full model; the tightest
+          clearance was 3 mm over the conveyor belt.
+        </p>
 
+        <div class="section-header-stack">
+          <span class="eyebrow">04 / Electronics</span>
+          <h2>Pi 5, bus servos and a separate drive controller</h2>
+        </div>
+        <div class="grid-2" style="align-items:start;margin-bottom:48px;">
+          <ul class="clean-list">
+            <li><strong>Raspberry Pi 5:</strong> runs vision, arm planning and the pick loop.</li>
+            <li><strong>Arm:</strong> two STS3215 servos on a serial bus through a Waveshare USB bus servo adapter.</li>
+            <li><strong>Lift:</strong> MG90S on the Pi's hardware PWM (GPIO12), which removed the jitter software PWM caused.</li>
+            <li><strong>Magnet:</strong> 12 V electromagnet switched by a transistor on GPIO17 with a 1N4007 flyback diode.</li>
+            <li><strong>Drive:</strong> XIAO ESP32-C3 with two VL53L0X time-of-flight sensors for obstacle avoidance; the Pi holds a stop line while the arm works.</li>
+            <li><strong>Power:</strong> LiPo batteries on separate switches; 12 V for servos and magnet; a 5 V 10 A buck feeds the Pi through 14 AWG wire.</li>
+          </ul>
+          <figure class="figure-card">
+            <div class="figure-frame">
+              <img src="images/magpie/electronics_tray_v4.jpg" alt="Electronics tray v4 layout with Pi, buck converters, servo adapter and perfboard" loading="lazy">
+            </div>
+            <figcaption class="caption"><strong>Figure 9:</strong> Electronics tray v4: Pi 5, buck converters, servo adapter and perfboard in the left-wedge drawer.</figcaption>
+          </figure>
+        </div>
+
+        <div class="section-header-stack">
+          <span class="eyebrow">05 / Software &amp; Vision</span>
+          <h2>Pixels to bins, in Python on the Pi</h2>
+        </div>
+        <div class="grid-2" style="align-items:start;margin-bottom:48px;">
+          <div>
+            <p>
+              <strong>Vision.</strong> Finds the plate from its four corners and measures parts in
+              millimetres (about 0.48 mm per pixel). A learned image of the empty plate removes uneven
+              backlighting. Parts are classified as bolt, screw, washer, nut or other, and thread size is
+              snapped to M3&ndash;M12 (tested live: M12 read 12.0&ndash;12.4, M8 7.5&ndash;8.1, M10
+              9.7&ndash;10.2). It handles shiny heads, the camera's viewing angle, short bolts tilted on
+              their heads and touching parts, and reports <em>BLOCKED</em> when a hand or the arm is over
+              the plate. It runs at 55&ndash;65 ms per frame on the 1 GB Pi.
+            </p>
+            <p>
+              <strong>Arm control.</strong> Inverse kinematics for the 2-link arm, reach checks, and a
+              path planner that keeps the shoulder out of a blocked zone so the arm always goes clockwise
+              round the conveyor. Camera-to-arm calibration is an affine fit from touched points (average
+              error 3.8 mm). Each move waits until the servo actually arrives within 10 encoder ticks.
+            </p>
+            <p>
+              <strong>Autonomy.</strong> Waits for a part seen steadily for 2 s, stops the drive, picks and
+              sorts. At power-on it checks the servo adapter, camera and arm pose, starts vision, waits for a
+              clean picture, then starts picking, with a one-file kill switch. About 2,400 lines of Python
+              plus the vision app.
+            </p>
+          </div>
+          <figure class="figure-card">
+            <div class="figure-frame flush">
+              <img src="images/magpie/vision_detections.jpg" alt="Vision output: fasteners boxed and sized on the backlit plate" loading="lazy">
+            </div>
+            <figcaption class="caption"><strong>Figure 10:</strong> Vision output: parts boxed and sized on the backlit plate (early vision app).</figcaption>
+          </figure>
+        </div>
+
+        <div class="section-header-stack">
+          <span class="eyebrow">06 / Problems &amp; Fixes</span>
+          <h2>Debugging one variable at a time</h2>
+        </div>
+        <div class="table-wrap" style="margin-bottom:28px;">
+          <table class="spec-table">
+            <thead><tr><th>Problem</th><th>Cause I found</th><th>Fix</th></tr></thead>
+            <tbody>
+              <tr><td>Pi kept browning out and rebooting</td><td>Voltage drop in thin wiring from the buck; the Pi saw 4.81 V under load</td><td>10 A buck and 14 AWG leads into two 5 V and two ground pins; later separate battery circuits</td></tr>
+              <tr><td>Elbow servo drove the wrong way and crashed into link 1</td><td>Suspected the magnet upsetting the servo's magnetic encoder; a magnet-off test ruled that out. The stored centre offset made it wrap round</td><td>Re-centred the servo and re-zeroed the calibration</td></tr>
+              <tr><td>Arm hit the conveyor swinging to a bin</td><td>Bins were reached anticlockwise, across the conveyor</td><td>Shoulder range moved to the clockwise side, blocked zone added to the planner, bins re-taught</td></tr>
+              <tr><td>Magnet would not switch, then stuck on</td><td>Wrong transistor fitted; later the new 0.9 A magnet was too much for a 2N2222</td><td>Correct part fitted; IRLZ44N logic-level MOSFET and a separate 12 V supply planned</td></tr>
+              <tr><td>Picks off by 1.5&times;</td><td>Vision running at 1080p while the calibration was made at 720p</td><td>Camera locked to 1280 &times; 720</td></tr>
+              <tr><td>Phantom parts and false "hands"</td><td>Lighting changed after the empty plate was learned; edge glare</td><td>Re-learn the empty plate when lighting changes; ignore edge detections</td></tr>
+              <tr><td>Lift servo stalled on tall parts</td><td>Rigid magnet mount</td><td>Spring-float magnet puck</td></tr>
+              <tr><td>Pi 5 died (solid red light)</td><td>After rewiring with new switches and two batteries; possible back-feed</td><td>SD card moved to a new Pi 5; voltage checklist before connecting anything</td></tr>
+            </tbody>
+          </table>
+        </div>
         <div class="grid-2" style="align-items:start;margin-bottom:48px;">
           <figure class="figure-card">
-            <div class="figure-frame">
-              <img src="images/magpie/fig03_electronics_tray_v4.jpg" alt="Electronics tray revision 4 layout from above and in 3D, with Pi 5, buck converter, servo adapter and perfboard">
+            <div class="figure-frame flush">
+              <img src="images/magpie/chassis_seam.jpg" alt="Gap at the seam between two printed chassis halves" loading="lazy">
             </div>
-            <figcaption class="caption"><strong>Figure 3:</strong> Electronics tray rev 4: board layout from above and in 3D.</figcaption>
+            <figcaption class="caption"><strong>Figure 11:</strong> Gap at the seam between printed halves, which led to the alignment dowels in rev 4 and 5.</figcaption>
           </figure>
           <figure class="figure-card">
             <div class="figure-frame">
-              <img src="images/magpie/fig04_camera_stand.jpg" alt="Camera stand arm with a round lens opening above the pick plate">
+              <img src="images/magpie/timeline.jpg" alt="MP-340 build timeline, September to November 2026" loading="lazy">
             </div>
-            <figcaption class="caption"><strong>Figure 4:</strong> Camera stand with a 27 mm opening for the webcam lens, 140&ndash;170 mm above the pick plate.</figcaption>
+            <figcaption class="caption"><strong>Figure 12:</strong> Build timeline, September to November 2026.</figcaption>
           </figure>
         </div>
 
         <div class="section-header-stack">
-          <span class="eyebrow">04 / Software</span>
-          <h2>Pixels to joint angles</h2>
+          <span class="eyebrow">07 / Results</span>
+          <h2>First fully automatic run: 20 November 2026</h2>
         </div>
-        <div class="grid-2" style="margin-bottom:40px;">
-          <p>
-            A teammate wrote the vision app, which finds each fastener on the lit plate and reports
-            its type and size. My side turns that into motion: <span class="code-inline">cv_bridge.py</span>
-            converts pixels to arm millimetres from a calibration, <span class="code-inline">scara_picker.py</span>
-            solves inverse kinematics and plans paths around keep-out zones (conveyor, belt motor and
-            drop ramp), and <span class="code-inline">arm_api.py</span> drives the servos, lowers the lift,
-            switches the magnet and carries the part to its bin.
-          </p>
-          <p>
-            Bench tools (<span class="code-inline">servo_bench.py</span>, <span class="code-inline">arm_bench.py</span>)
-            scan the servo bus, zero the arm and trace test squares and circles.
-            <span class="code-inline">conveyor.py</span> runs the belt motor with ramps and a jam watchdog that
-            backs the belt off. A simulated servo bus lets the whole pipeline run with no hardware.
-          </p>
+        <div class="hairline-grid cols-3" style="margin-bottom:28px;">
+          <div class="hairline-cell"><span class="label">Automatic Sorting</span><div class="metric-val">&asymp;10 s</div><div class="metric-sub">Per part: M10 &times; 27 and M4 &times; 11 bolts picked and binned with no help</div></div>
+          <div class="hairline-cell"><span class="label">First Pick &amp; Place</span><div class="metric-val">13.7 s</div><div class="metric-sub">Nail from plate to bin; a 4-part plate cleared in about 2 minutes</div></div>
+          <div class="hairline-cell"><span class="label">Arm Accuracy</span><div class="metric-val">&asymp;4 mm</div><div class="metric-sub">Camera pixel to arm position, enough for a 20 mm magnet</div></div>
         </div>
+        <p style="max-width:760px;margin-bottom:48px;">
+          The robot now starts sorting by itself when it is powered on, with safety checks and a kill switch.
+        </p>
 
         <div class="section-header-stack">
-          <span class="eyebrow">05 / Status</span>
-          <h2>Where it stands</h2>
+          <span class="eyebrow">08 / Reflection</span>
+          <h2>What I learned and what's next</h2>
         </div>
-        <div class="hairline-grid cols-3" style="margin-bottom:40px;">
-          <div class="hairline-cell">
-            <span class="label">Built &amp; Tested</span>
-            <ul class="metric-sub" style="margin:10px 0 0;padding-left:18px;">
-              <li>Chassis printed in PETG</li>
-              <li>SCARA arm v2 printed and assembled</li>
-              <li>Arm zeroed on the Pi; both servos read back within 2&deg;</li>
-              <li>Lift servo running on the bench</li>
+        <div class="grid-2" style="align-items:start;margin-bottom:40px;">
+          <div>
+            <h3 style="margin-bottom:10px;">Lessons</h3>
+            <ul class="clean-list">
+              <li>Power is the hardest part of a robot. Most "software" bugs were brownouts, a dead Pi or a supply sagging when the magnet switched on. Next time the power system comes first, with separate logic and motor supplies and fuses on every branch.</li>
+              <li>Test one thing at a time. The elbow crash looked like magnetic interference; holding the magnet off showed the real cause in minutes.</li>
+              <li>Calibration drifts every time something moves, so quick re-calibration and "hover before you pick" checks saved a lot of crashes.</li>
+              <li>Checking collisions with the arm's real paths made five chassis revisions possible in about two weeks with very few wasted prints.</li>
             </ul>
           </div>
-          <div class="hairline-cell">
-            <span class="label">Designed</span>
-            <ul class="metric-sub" style="margin:10px 0 0;padding-left:18px;">
-              <li>Magnetic conveyor Rev C (all clash checks clear; arm keeps 297/297 pick points)</li>
-              <li>Electronics tray v4 and left wedge bay</li>
-              <li>Camera stand</li>
-            </ul>
-          </div>
-          <div class="hairline-cell">
-            <span class="label">Next</span>
-            <ul class="metric-sub" style="margin:10px 0 0;padding-left:18px;">
-              <li>Fit the lift pinion and tune its travel</li>
-              <li>Mount the camera and calibrate pixels to arm coordinates</li>
-              <li>Teach the bins, then a dry pick run</li>
-              <li>Build the conveyor; add the magnet and battery</li>
+          <div>
+            <h3 style="margin-bottom:10px;">Next steps</h3>
+            <ul class="clean-list">
+              <li>IRLZ44N MOSFET and a dedicated 12 V supply for the magnet.</li>
+              <li>Re-teach the screw and nut bins (they currently go to "other").</li>
+              <li>Put the conveyor back under Pi control in the pick loop.</li>
+              <li>Fail-safe drive (stopped by default while the Pi boots) and a Pi cooling fan.</li>
+              <li>Calibrate by dropping the magnet on known points for 1&ndash;2 mm accuracy; stiffen the camera stand.</li>
             </ul>
           </div>
         </div>
 
         <div class="tag-list">
-          <span class="tag-chip">OpenSCAD &amp; Python CAD</span>
+          <span class="tag-chip">Precision CAD</span>
           <span class="tag-chip">SCARA Kinematics</span>
+          <span class="tag-chip">Computer Vision (OpenCV)</span>
           <span class="tag-chip">Magnetic Field Modelling</span>
           <span class="tag-chip">Raspberry Pi 5</span>
           <span class="tag-chip">Bus Servos</span>
-          <span class="tag-chip">Computer Vision Integration</span>
+          <span class="tag-chip">Power Electronics</span>
           <span class="tag-chip">Design for 3D Printing</span>
           <span class="tag-chip">Team Project</span>
         </div>
