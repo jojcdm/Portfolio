@@ -275,9 +275,7 @@ for label, action in steps:
               <em>make drink</em> for each order.
             </p>
             <p>
-              On the real arm the red and blue bottles were arranged and poured. The yellow
-              bottle&rsquo;s detection was still unreliable in the lab&rsquo;s light, so it can be pinned
-              to its taped spot with <span class="code-inline">--fixed yellow</span>.
+              On the real arm the red and blue bottles were arranged and poured.
             </p>
           </div>
         </div>
@@ -301,7 +299,6 @@ for label, action in steps:
           <table class="spec-table">
             <thead><tr><th>Problem</th><th>Cause</th><th>Fix</th></tr></thead>
             <tbody>
-              <tr><td>Gazebo segfaulted as soon as the RGB-D camera started</td><td>The course launch spawned the robot from the raw xacro, which loaded the old Ogre&nbsp;1 sensor plugin next to Ogre&nbsp;2</td><td>Launch wrapper rewrites that argument with a sanitized robot description</td></tr>
               <tr><td>One-command startup script missed &ldquo;ready&rdquo; log lines</td><td>ROS colours its log output, so the text did not match</td><td><span class="code-inline">RCUTILS_COLORIZED_OUTPUT=0</span></td></tr>
               <tr><td>MoveIt reported success but the real arm sat still and the gripper stalled</td><td>Not pinned down; the arm&rsquo;s state was stuck until restarted</td><td>Full power cycle; the gripper action is now tested before every session</td></tr>
               <tr><td>All planning blocked after a stopped run</td><td>The gripper was left &ldquo;in collision&rdquo; with a drink in MoveIt&rsquo;s scene</td><td><span class="code-inline">get_clear</span> removes those objects first</td></tr>
@@ -328,7 +325,7 @@ for label, action in steps:
             <h3 style="margin-bottom:10px;">Next steps</h3>
             <ul class="clean-list">
               <li>Use the D435i&rsquo;s aligned depth on the real arm and mount the camera straight down to cut parallax.</li>
-              <li>Replace fixed HSV thresholds with a small learned detector or AprilTags, which would fix yellow.</li>
+              <li>Replace fixed HSV thresholds with a small learned detector or AprilTags for more reliable colour detection.</li>
               <li>Close the loop on the pour by measuring poured volume and adjusting tilt and hold time.</li>
               <li>Run the voice interface end to end, add force sensing for slipping bottles, and test the full drink in Gazebo on every change.</li>
             </ul>
