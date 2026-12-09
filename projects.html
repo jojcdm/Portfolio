@@ -33,6 +33,10 @@
               <span class="dropdown-title">Project Magpie</span>
               <span class="dropdown-sub">MagPick MP-340 &middot; Sorting Robot</span>
             </a>
+            <a href="robot-bartender.html" class="dropdown-item" role="menuitem">
+              <span class="dropdown-title">Robot Bartender</span>
+              <span class="dropdown-sub">Kinova Gen3 Lite &middot; ROS 2 + MoveIt</span>
+            </a>
             <a href="bionic-arm.html" class="dropdown-item" role="menuitem">
               <span class="dropdown-title">Bionic Arm</span>
               <span class="dropdown-sub">60+ Parts &middot; 500+ Hours</span>
@@ -55,6 +59,7 @@
     <a href="projects.html" class="active">Portfolio &mdash; All Projects</a>
     <a href="tilt-table.html" class="sub">3-D Printer 5-Axis Modular Upgrade</a>
     <a href="magpie.html" class="sub">Project Magpie</a>
+    <a href="robot-bartender.html" class="sub">Robot Bartender</a>
     <a href="bionic-arm.html" class="sub">Bionic Arm</a>
     <a href="resume.html" class="">Resume</a>
     <a href="contact.html" class="">Contact</a>
@@ -76,7 +81,7 @@
     <section class="section">
       <div class="container">
         <div class="filter-bar" data-filter-group=".proj-item">
-          <button type="button" class="filter-btn active" data-filter="all">All (3)</button>
+          <button type="button" class="filter-btn active" data-filter="all">All (4)</button>
           <button type="button" class="filter-btn" data-filter="mechanisms">Mechanisms &amp; CAD</button>
           <button type="button" class="filter-btn" data-filter="embedded">Embedded &amp; Robotics</button>
         </div>
@@ -124,7 +129,7 @@
           </div>
         </div>
 
-        <div class="hairline-grid cols-2">
+        <div class="hairline-grid cols-3">
           <article class="hairline-cell proj-item" data-category="mechanisms,embedded">
             <span class="index-num">02 &middot; Robotics &middot; 2026</span>
             <h3 style="margin:12px 0 14px;">Project Magpie</h3>
@@ -142,8 +147,26 @@
             <a href="magpie.html" class="btn btn-sm">View Project &rarr;</a>
           </article>
 
+          <article class="hairline-cell proj-item" data-category="embedded">
+            <span class="index-num">03 &middot; Robotics &middot; 2026</span>
+            <h3 style="margin:12px 0 14px;">Robot Bartender</h3>
+            <div style="margin-bottom:18px;">
+              <figure class="figure-card">
+                <div class="figure-frame flush">
+                  <img src="images/robotics-final/sim_pour_tipping.jpg" alt="Kinova Gen3 Lite pouring a red bottle over the mixing cup in Gazebo">
+                </div>
+              </figure>
+            </div>
+            <p class="metric-sub" style="margin-bottom:18px;">
+              A Kinova Gen3 Lite that takes a drink order in plain language, pours red, yellow and blue
+              ingredients into a mixing cup and stirs it. Built in Gazebo with ROS&nbsp;2 and MoveIt&nbsp;2,
+              then run on the real arm with an overhead RealSense camera.
+            </p>
+            <a href="robot-bartender.html" class="btn btn-sm">View Project &rarr;</a>
+          </article>
+
           <article class="hairline-cell proj-item" data-category="mechanisms">
-            <span class="index-num">03 &middot; Mechanisms &middot; 2024</span>
+            <span class="index-num">04 &middot; Mechanisms &middot; 2024</span>
             <h3 style="margin:12px 0 14px;">Bionic Arm</h3>
             <div style="margin-bottom:18px;">
               <figure class="figure-card">
@@ -208,6 +231,13 @@
                 <td>Precision CAD, Python + OpenCV, Raspberry Pi 5, STS3215 servos</td>
                 <td>&Oslash;340 mm, M3&ndash;M12 vision, &asymp;10 s per part</td>
                 <td>Built / Sorting Autonomously</td>
+              </tr>
+              <tr class="clickable-row" onclick="window.location='robot-bartender.html'">
+                <td>Robot Bartender</td>
+                <td>Robot Arm Manipulation &amp; Vision</td>
+                <td>ROS 2, MoveIt 2, Gazebo, Python + OpenCV, Kinova Gen3 Lite, RealSense D435i</td>
+                <td>Order to pour and stir; 110&deg; pour, &lt; 2 mm camera calibration</td>
+                <td>Full Drinks in Simulation / Red &amp; Blue Poured on Real Arm</td>
               </tr>
               <tr class="clickable-row" onclick="window.location='bionic-arm.html'">
                 <td>Bionic Arm</td>
