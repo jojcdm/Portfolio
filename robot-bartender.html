@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Robot Bartender — Jack Johnston</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">Jack Johnston</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="experience.html" class="nav-link">Experience</a>
+        <div class="nav-dropdown">
+          <button type="button" class="nav-link active" data-dropdown-trigger aria-haspopup="true">
+            Portfolio <span class="dropdown-caret">&#9662;</span>
+          </button>
+          <div class="dropdown-menu" role="menu">
+            <a href="projects.html" class="dropdown-item" role="menuitem">
+              <span class="dropdown-title">All Projects Overview</span>
+              <span class="dropdown-sub">Index &amp; Specification Matrix</span>
+            </a>
+            <a href="tilt-table.html" class="dropdown-item" role="menuitem">
+              <span class="dropdown-title">3-D Printer 5-Axis Modular Upgrade</span>
+              <span class="dropdown-sub">Flagship &middot; Rev. V6 &middot; Klipper</span>
+            </a>
+            <a href="magpie.html" class="dropdown-item" role="menuitem">
+              <span class="dropdown-title">Project Magpie</span>
+              <span class="dropdown-sub">MagPick MP-340 &middot; Sorting Robot</span>
+            </a>
+            <a href="robot-bartender.html" class="dropdown-item active" role="menuitem">
+              <span class="dropdown-title">Robot Bartender</span>
+              <span class="dropdown-sub">Kinova Gen3 Lite &middot; ROS 2 + MoveIt</span>
+            </a>
+            <a href="bionic-arm.html" class="dropdown-item" role="menuitem">
+              <span class="dropdown-title">Bionic Arm</span>
+              <span class="dropdown-sub">60+ Parts &middot; 500+ Hours</span>
+            </a>
+          </div>
+        </div>
+        <a href="resume.html" class="nav-link">Resume</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="theme-toggle" data-theme-toggle>Light</button>
+        <button type="button" class="mobile-menu-btn" data-mobile-toggle>Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-drawer" data-mobile-drawer aria-label="Mobile Navigation">
+    <a href="index.html" class="">Home</a>
+    <a href="experience.html" class="">Experience</a>
+    <a href="projects.html" class="">Portfolio &mdash; All Projects</a>
+    <a href="tilt-table.html" class="sub">3-D Printer 5-Axis Modular Upgrade</a>
+    <a href="magpie.html" class="sub">Project Magpie</a>
+    <a href="robot-bartender.html" class="sub active">Robot Bartender</a>
+    <a href="bionic-arm.html" class="sub">Bionic Arm</a>
+    <a href="resume.html" class="">Resume</a>
+    <a href="contact.html" class="">Contact</a>
+  </nav>
+
+  <main>
+
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="projects.html" class="eyebrow">Portfolio</a>
+          <span class="eyebrow">/</span>
+          <span class="eyebrow">Robotics &middot; Intro to Robotics Final Project &middot; Fall 2026</span>
+        </div>
+        <h1>Robot Bartender</h1>
+        <p class="lead" style="max-width:760px;margin-top:18px;">
+          A Kinova Gen3 Lite arm that takes a drink order in plain language (&ldquo;an orange
+          please&rdquo;), turns it into a recipe, and makes it: it pours each coloured ingredient
+          (red, yellow or blue) into a green mixing cup, stirs with a 3D-printed spoon, and returns
+          to its work pose. Built and tested first in Gazebo with MoveIt&nbsp;2, then moved onto the
+          real arm with an overhead Intel RealSense camera.
+        </p>
+        <p style="max-width:760px;margin-top:14px;">
+          <strong>Team project:</strong> teammates built the language-model ordering package and the
+          stir planner. This page covers the simulation, manipulation, perception and real-arm code
+          that ties them to the arm, and the printed hardware.
+        </p>
+        <div class="hairline-grid cols-4" style="margin-top:36px;">
+          <div class="hairline-cell"><span class="label">Drinks</span><div class="metric-val">3 colours</div><div class="metric-sub">Orange = red + yellow, purple = red + blue, green = blue + yellow</div></div>
+          <div class="hairline-cell"><span class="label">Pour</span><div class="metric-val">110&deg;</div><div class="metric-sub">Wrist roll over the mixing cup, side grasp</div></div>
+          <div class="hairline-cell"><span class="label">Camera Calibration</span><div class="metric-val">&lt; 2 mm</div><div class="metric-sub">Homography error on six table dots</div></div>
+          <div class="hairline-cell"><span class="label">Real-Arm Safety</span><div class="metric-val">10% speed</div><div class="metric-sub">Default cap, dry-run mode, grip check</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+
+        <div class="section-header-stack">
+          <span class="eyebrow">Simulation</span>
+          <h2>Pick, pour and stir in Gazebo</h2>
+        </div>
+        <div class="grid-3" style="align-items:start;margin-bottom:56px;">
+          <figure class="figure-card">
+            <div class="figure-frame flush">
+              <img src="images/robotics-final/sim_pick_carrying.jpg" alt="Gazebo top view: the Gen3 Lite carrying the red bottle in a top grab" loading="lazy">
+            </div>
+            <figcaption class="caption"><strong>Figure 1 &mdash; Top grab:</strong> carrying the red bottle.</figcaption>
+          </figure>
+          <figure class="figure-card">
+            <div class="figure-frame flush">
+              <img src="images/robotics-final/sim_pour_tipping.jpg" alt="Gazebo top view: red bottle held in a side grasp and tipped over the mixing cup" loading="lazy">
+            </div>
+            <figcaption class="caption"><strong>Figure 2 &mdash; Pour:</strong> side grasp, tipped 110&deg; over the cup.</figcaption>
+          </figure>
+          <figure class="figure-card">
+            <div class="figure-frame flush">
+              <img src="images/robotics-final/sim_stirring.jpg" alt="Gazebo top view: gripper stirring in the green mixing cup with the spoon" loading="lazy">
+            </div>
+            <figcaption class="caption"><strong>Figure 3 &mdash; Stir:</strong> stirring in the green mixing cup with the spoon.</figcaption>
+          </figure>
+        </div>
+
+        <div class="section-header-stack">
+          <span class="eyebrow">01 / Goal</span>
+          <h2>Order in words, drink out of the arm</h2>
+        </div>
+        <div class="grid-2" style="margin-bottom:48px;">
+          <p>
+            A customer types or says an order. A small language model turns it into a validated
+            recipe from a fixed menu, the bartender reads it back and waits for a &ldquo;yes&rdquo;, and
+            only then does the arm move. In Gazebo, &ldquo;an orange please&rdquo; poured red and yellow
+            into the mixer, stirred and returned to WORK; &ldquo;something grape flavoured&rdquo; made
+            purple (red + blue) the same way.
+          </p>
+          <p>
+            The approach was to build the whole behaviour in simulation first, where every grasp, pour
+            and stir could be debugged with no risk, then carry the same code onto the real arm. On
+            hardware, only what differs (speed limits, gripper checks, a colour camera without depth)
+            lives in one subclass, so the simulation keeps working.
+          </p>
+        </div>
+
+        <div class="section-header-stack">
+          <span class="eyebrow">02 / How It Works</span>
+          <h2>Order, see, arrange, pour, stir</h2>
+        </div>
+        <div class="hairline-grid cols-4" style="margin-bottom:28px;">
+          <div class="hairline-cell"><span class="index-num">01</span><h3 style="margin:10px 0 8px;">Order</h3><p class="metric-sub">The team&rsquo;s <span class="code-inline">bartender-llm</span> package turns text into a JSON recipe, called directly or over the <span class="code-inline">/drink_order</span> topic.</p></div>
+          <div class="hairline-cell"><span class="index-num">02</span><h3 style="margin:10px 0 8px;">See</h3><p class="metric-sub">In Gazebo an RGB-D camera and colour detector locate each cup in <span class="code-inline">base_link</span>. On the real arm the RealSense colour stream is mapped onto the table.</p></div>
+          <div class="hairline-cell"><span class="index-num">03</span><h3 style="margin:10px 0 8px;">Pour</h3><p class="metric-sub">For each ingredient: side grasp, lift, carry over the mixing cup, roll the wrist 110&deg;, hold, turn upright and put the bottle back on its spot.</p></div>
+          <div class="hairline-cell"><span class="index-num">04</span><h3 style="margin:10px 0 8px;">Stir</h3><p class="metric-sub">The team&rsquo;s stir planner gives the steps; our code runs them on the arm with the printed spoon, then returns to the WORK pose.</p></div>
+        </div>
+        <p style="max-width:760px;margin-bottom:48px;">
+          <strong>Stack:</strong> ROS&nbsp;2 Jazzy, MoveIt&nbsp;2 via <span class="code-inline">pymoveit2</span>
+          and the planning-scene services, <span class="code-inline">ros2_control</span> trajectory and
+          gripper controllers, Gazebo, Python and OpenCV. The main node is
+          <span class="code-inline">drink_bartender</span> in simulation and
+          <span class="code-inline">drink_real</span> on the real arm.
+        </p>
+
+        <div class="section-header-stack">
+          <span class="eyebrow">03 / Manipulation</span>
+          <h2>Behaviours as small, named, fail-fast steps</h2>
+        </div>
+        <div class="grid-2" style="align-items:start;margin-bottom:48px;">
+          <div>
+            <p>
+              Every manipulation (top grab, side grab, pour, stir, arrange) is a list of labelled steps
+              run in order: <em>open</em>, <em>line up beside it</em>, <em>lower around it</em>,
+              <em>close</em>, <em>attach</em>, <em>lift</em>, <em>carry over the mixing cup</em>,
+              <em>tip to pour</em>&hellip; The runner logs each one and stops at the first failure, so
+              the arm never carries on into a collision after a missed grasp, and the log reads like a
+              checklist (&ldquo;blue: lower around it failed&rdquo;).
+            </p>
+            <p>
+              <strong>Pour geometry.</strong> The pose works backwards from where the bottle&rsquo;s
+              mouth should be. While the bottle is held its mouth is fixed in the gripper frame, so for
+              a given tilt the mouth is placed 3&nbsp;cm above the mixer rim and the rotated mouth offset
+              is subtracted to get the gripper position.
+            </p>
+            <p>
+              <strong>Planning scene.</strong> MoveIt gets a matching collision object for every drink,
+              and the fingers may only touch the drink being grasped, which is attached to the gripper
+              while it is carried.
+            </p>
+          </div>
+          <div class="code-block">
+<pre><code>steps = (
+    ('open', lambda: robot.open(opening)),
+    ('allow finger contact', lambda: robot.contact(item, True)),
+    ('line up beside it', lambda: robot.move_pose(*approach)),
+    ('lower around it', lambda: robot.move_pose(*grasp, straight=True)),
+    ('close', lambda: robot.close()),
+    ('attach', lambda: robot.attach(item)),
+    ('lift', lambda: robot.move_pose(*lifted, straight=True)),
+    ('carry over the mixing cup', lambda: robot.move_pose(*upright)),
+    ('tip to pour', tip),   # roll the wrist 110 degrees
+    ...
+)
+for label, action in steps:
+    robot.report(f'{item.name}: {label}')
+    if not action():
+        raise RuntimeError(f'{item.name}: {label} failed')</code></pre>
+          </div>
+        </div>
+
+        <div class="section-header-stack">
+          <span class="eyebrow">04 / Perception</span>
+          <h2>From a simulated depth camera to a real colour camera</h2>
+        </div>
+        <div class="grid-2" style="align-items:start;margin-bottom:28px;">
+          <figure class="figure-card">
+            <div class="figure-frame flush">
+              <img src="images/robotics-final/sim_camera_rgb.jpg" alt="Simulated RGB camera view of the table with red, blue and green cups" loading="lazy">
+            </div>
+            <figcaption class="caption"><strong>Figure 4:</strong> Simulated RGB camera view in Gazebo.</figcaption>
+          </figure>
+          <figure class="figure-card">
+            <div class="figure-frame flush">
+              <img src="images/robotics-final/sim_camera_depth.jpg" alt="Simulated depth image of the same scene" loading="lazy">
+            </div>
+            <figcaption class="caption"><strong>Figure 5:</strong> The matching depth image used to place each blob in 3D.</figcaption>
+          </figure>
+        </div>
+        <div class="grid-2" style="align-items:start;margin-bottom:28px;">
+          <div>
+            <p>
+              <strong>Simulation.</strong> <span class="code-inline">drink_camera</span> bridges the
+              Gazebo camera to ROS and <span class="code-inline">drink_detector</span> finds each colour
+              with HSV thresholds, takes the median depth of the blob and deprojects it into
+              <span class="code-inline">base_link</span>, publishing a
+              <span class="code-inline">Detection3DArray</span> and RViz markers.
+            </p>
+            <p>
+              <strong>Real arm.</strong> The RealSense D435i colour stream is mapped onto the table with
+              a homography calibrated from six black dots on the table paper. The course
+              container&rsquo;s OpenCV has no GUI, so instead of clicking points an automatic dot finder
+              locates them; the fit is under 2&nbsp;mm on the dots.
+            </p>
+            <p>
+              <strong>Parallax.</strong> The camera is tilted, so the top of a bottle lands further away
+              on the table plane than its base. The code takes the blob pixels nearest the point under
+              the lens (the bottle&rsquo;s bottom edge) and steps one radius further to find where it
+              stands. Before pouring, the arm top-grabs each drink and sets it on its exact spot, so
+              small camera errors do not reach the pour.
+            </p>
+          </div>
+          <figure class="figure-card">
+            <div class="figure-frame flush">
+              <img src="images/robotics-final/real_camera_detections.jpg" alt="Real RealSense frame with six numbered calibration dots and each detected drink boxed with its table position" loading="lazy">
+            </div>
+            <figcaption class="caption"><strong>Figure 6:</strong> Real RealSense frame: the six numbered calibration dots and every detected drink with its estimated table position.</figcaption>
+          </figure>
+        </div>
+
+        <div class="section-header-stack">
+          <span class="eyebrow">05 / Real Arm</span>
+          <h2>Same code, with a safety layer</h2>
+        </div>
+        <div class="grid-2" style="align-items:start;margin-bottom:48px;">
+          <ul class="clean-list">
+            <li><strong>Speed cap:</strong> MoveIt&rsquo;s <span class="code-inline">plan</span> is wrapped so every motion is limited to 10% speed by default.</li>
+            <li><strong>Dry run:</strong> raises every target 10&nbsp;cm above the table to test new code on hardware safely.</li>
+            <li><strong>Grip check:</strong> a close that ends on nothing fails the step instead of carrying air.</li>
+            <li><strong>Get clear:</strong> drops leftover attachments in MoveIt&rsquo;s scene, opens, lifts if low and goes Home, out of the camera&rsquo;s view.</li>
+          </ul>
+          <div>
+            <p>
+              A real-arm run is <em>get clear</em> &rarr; <em>scan</em> (median of 10 frames, with
+              retries) &rarr; <em>arrange</em> (top-grab each drink onto its exact spot) &rarr;
+              <em>make drink</em> for each order.
+            </p>
+            <p>
+              On the real arm the red and blue bottles were arranged and poured. The yellow
+              bottle&rsquo;s detection was still unreliable in the lab&rsquo;s light, so it can be pinned
+              to its taped spot with <span class="code-inline">--fixed yellow</span>.
+            </p>
+          </div>
+        </div>
+
+        <div class="section-header-stack">
+          <span class="eyebrow">06 / Hardware</span>
+          <h2>Printed bottles, cup, spoon and camera stand</h2>
+        </div>
+        <figure class="figure-card" style="margin-bottom:48px;">
+          <div class="figure-frame cad-light">
+            <img src="images/robotics-final/printed_parts.jpg" alt="CAD renders of the printed ingredient bottle, mixing cup, spoon, camera mount head and 80/20 stand elbow and foot, with sizes" loading="lazy" style="max-height:620px;">
+          </div>
+          <figcaption class="caption"><strong>Figure 7:</strong> 3D-printed parts: the ingredient bottle, the mixing cup, the spoon (it stands on its own base so the gripper can pick it up) and the camera stand that mounts the RealSense on 80/20 extrusion over the table.</figcaption>
+        </figure>
+
+        <div class="section-header-stack">
+          <span class="eyebrow">07 / Problems &amp; Fixes</span>
+          <h2>Most of the hard bugs were in the environment</h2>
+        </div>
+        <div class="table-wrap" style="margin-bottom:48px;">
+          <table class="spec-table">
+            <thead><tr><th>Problem</th><th>Cause</th><th>Fix</th></tr></thead>
+            <tbody>
+              <tr><td>Gazebo segfaulted as soon as the RGB-D camera started</td><td>The course launch spawned the robot from the raw xacro, which loaded the old Ogre&nbsp;1 sensor plugin next to Ogre&nbsp;2</td><td>Launch wrapper rewrites that argument with a sanitized robot description</td></tr>
+              <tr><td>One-command startup script missed &ldquo;ready&rdquo; log lines</td><td>ROS colours its log output, so the text did not match</td><td><span class="code-inline">RCUTILS_COLORIZED_OUTPUT=0</span></td></tr>
+              <tr><td>MoveIt reported success but the real arm sat still and the gripper stalled</td><td>Not pinned down; the arm&rsquo;s state was stuck until restarted</td><td>Full power cycle; the gripper action is now tested before every session</td></tr>
+              <tr><td>All planning blocked after a stopped run</td><td>The gripper was left &ldquo;in collision&rdquo; with a drink in MoveIt&rsquo;s scene</td><td><span class="code-inline">get_clear</span> removes those objects first</td></tr>
+              <tr><td>Drink positions several centimetres off</td><td>Dim greenish lab light and the tilted camera</td><td>HSV ranges retuned from a real frame, bottom-edge positions instead of blob centres, and the arrange step</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="section-header-stack">
+          <span class="eyebrow">08 / Reflection</span>
+          <h2>What I learned and what&rsquo;s next</h2>
+        </div>
+        <div class="grid-2" style="align-items:start;margin-bottom:40px;">
+          <div>
+            <h3 style="margin-bottom:10px;">Lessons</h3>
+            <ul class="clean-list">
+              <li>Simulate first, but expect the real arm to differ. Gripper friction, lighting, a tilted camera and controller faults only showed up on hardware; keeping those differences in one subclass kept the fixes small.</li>
+              <li>Small, named, fail-fast steps tell you exactly where a run broke and keep the robot from continuing from a bad state.</li>
+              <li>Safety and recovery (speed cap, dry run, grip check, get clear) cost little to write and made every restart quick.</li>
+              <li>Check what the sensor actually sees. Saving annotated images and per-blob debug output exposed colour, calibration-flip and parallax bugs fast.</li>
+            </ul>
+          </div>
+          <div>
+            <h3 style="margin-bottom:10px;">Next steps</h3>
+            <ul class="clean-list">
+              <li>Use the D435i&rsquo;s aligned depth on the real arm and mount the camera straight down to cut parallax.</li>
+              <li>Replace fixed HSV thresholds with a small learned detector or AprilTags, which would fix yellow.</li>
+              <li>Close the loop on the pour by measuring poured volume and adjusting tilt and hold time.</li>
+              <li>Run the voice interface end to end, add force sensing for slipping bottles, and test the full drink in Gazebo on every change.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tag-list">
+          <span class="tag-chip">ROS 2</span>
+          <span class="tag-chip">MoveIt 2</span>
+          <span class="tag-chip">Gazebo</span>
+          <span class="tag-chip">Kinova Gen3 Lite</span>
+          <span class="tag-chip">Computer Vision (OpenCV)</span>
+          <span class="tag-chip">Camera Calibration</span>
+          <span class="tag-chip">Python</span>
+          <span class="tag-chip">LLM Integration</span>
+          <span class="tag-chip">Design for 3D Printing</span>
+          <span class="tag-chip">Team Project</span>
+        </div>
+
+        <div class="project-pagination">
+          <a href="magpie.html" class="pag-link">
+            <span class="label">&larr; Previous Case Study</span>
+            <span class="pag-title">Project Magpie</span>
+          </a>
+          <a href="bionic-arm.html" class="pag-link">
+            <span class="label">Next Case Study &rarr;</span>
+            <span class="pag-title">Bionic Arm</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand">Jack Johnston</div>
+        <div class="caption" style="margin-top:6px;">
+          Mechanical Engineering &amp; Mathematics &middot; Duke University &rsquo;27 &middot; Durham, NC &amp; Corona del Mar, CA
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="experience.html">Experience</a>
+        <a href="projects.html">All Projects</a>
+        <a href="tilt-table.html">AD5M Tilt Table</a>
+        <a href="resume.html">Resume</a>
+        <a href="contact.html">Contact</a>
+        <a href="https://github.com/jojcdm" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/jack-johnston-b060a22b8" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

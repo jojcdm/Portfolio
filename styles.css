@@ -185,6 +185,23 @@ p:last-child {
   padding-bottom: 1px;
 }
 
+/* Monochrome code listing (project pages) */
+.code-block {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 18px 20px;
+  overflow-x: auto;
+}
+
+.code-block pre {
+  margin: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--text);
+  white-space: pre;
+}
+
 /* ==========================================================================
    Navigation & Portfolio Dropdown
    ========================================================================== */

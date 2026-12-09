@@ -11,6 +11,7 @@ Clean, static, multi-page engineering portfolio built in pure black-and-white Sw
 ├── projects.html       # All Projects Index & Quick Specification Matrix
 ├── tilt-table.html     # Complete 10-Section 3-D Printer 5-Axis Modular Upgrade Monograph
 ├── magpie.html         # Project Magpie (MagPick MP-340 sorting robot)
+├── robot-bartender.html # Robot Bartender (Kinova Gen3 Lite, ROS 2 + MoveIt final project)
 ├── bionic-arm.html     # Bionic Arm (500+ hrs, 60+ interlocking pieces)
 ├── resume.html         # Printable Swiss Two-Column Resume
 ├── contact.html        # Direct Directory (Copy Email/Phone) & Message Composer
